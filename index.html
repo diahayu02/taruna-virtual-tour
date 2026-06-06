@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMK Pinky Virtual Tour AI & IoT</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"/>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="header">
+        <h1>🌸 SMK VIRTUAL TOUR 🌸</h1>
+        <p>Jelajahi Sekolah dengan Teknologi AI & IoT</p>
+    </div>
+
+    <div id="panorama-container">
+        <div id="panorama"></div>
+    </div>
+
+    <div id="sidebar">
+        <h3>📍 Menu Ruangan</h3>
+        <button class="btn-nav" onclick="switchScene('gerbang')">🚪 Gerbang Depan</button>
+        <button class="btn-nav" onclick="switchScene('lapangan')">⚽ Lapangan Sekolah</button>
+        <button class="btn-nav" onclick="switchScene('lab_rpl')">💻 Laboratorium RPL</button>
+        
+        <div class="ai-box">
+            <h4>🤖 AI Assistant</h4>
+            <p id="ai-status">Siap membantu Anda menjelajah...</p>
+        </div>
+    </div>
+
+    <div id="iot-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title">Nama Objek</h2>
+            <div id="modal-body">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        // Inisialisasi Viewer Pannellum
+        let viewer = pannellum.viewer('panorama', {
+            "default": {
+                "firstScene": "gerbang",
+                "author": "ayu XI_RPL",
+                "autoLoad": true
+            },
+            "scenes": {
+                "gerbang": {
+                    "title": "Gerbang Depan Sekolah",
+                    "hfov": 110,
+                    "pitch": -3,
+                    "yaw": 117,
+                    "type": "equirectangular",
+                    "panorama": "assets/gerbang.jpg.jpeg",
+                    "hotSpots": [
+                        {
+                            "pitch": -5,
+                            "yaw": 125,
+                            "type": "info",
+                            "text": "Menuju Lapangan Sekolah",
+                            "clickHandlerFunc": function() { switchScene('lapangan'); }
+                        }
+                    ]
+                },
+                "lapangan": {
+                    "title": "Lapangan Utama Sekolah",
+                    "hfov": 110,
+                    "pitch": -5,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "assets/lapangan.jpg.jpeg",
+                    "hotSpots": [
+                        {
+                            "pitch": -2,
+                            "yaw": 45,
+                            "type": "info",
+                            "text": "Masuk ke Lab RPL",
+                            "clickHandlerFunc": function() { switchScene('lab_rpl'); }
+                        }
+                    ]
+                },
+                "lab_rpl": {
+                    "title": "Laboratorium RPL",
+                    "hfov": 110,
+                    "pitch": -10,
+                    "yaw": 20,
+                    "type": "equirectangular",
+                    "panorama": "assets/lab_rpl.jpg.jpeg",
+                    "hotSpots": [
+                        {
+                            "pitch": 15,
+                            "yaw": -10,
+                            "type": "info",
+                            "text": "Detail AC Ruangan",
+                            "clickHandlerFunc": function() { showIoTData('ac'); }
+                        },
+                        {
+                            "pitch": -15,
+                            "yaw": 35,
+                            "type": "info",
+                            "text": "Detail Komputer Server",
+                            "clickHandlerFunc": function() { showIoTData('komputer'); }
+                        }
+                    ]
+                }
+            }
+        });
+
+        // Fungsi AI Voice (Text to Speech)
+        function aiSpeak(text) {
+            document.getElementById('ai-status').innerText = text;
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); // Hentikan suara sebelumnya jika ada
+                let speech = new SpeechSynthesisUtterance(text);
+                speech.lang = 'id-ID'; // Menggunakan bahasa Indonesia
+                speech.rate = 1.0;
+                window.speechSynthesis.speak(speech);
+            }
+        }
+
+        // Fungsi Pindah Ruangan
+        function switchScene(sceneId) {
+            viewer.loadScene(sceneId);
+            if(sceneId === 'gerbang') aiSpeak("Anda berada di gerbang depan sekolah.");
+            if(sceneId === 'lapangan') aiSpeak("Anda memasuki area lapangan sekolah.");
+            if(sceneId === 'lab_rpl') aiSpeak("Selamat datang di Laboratorium Rekayasa Perangkat Lunak.");
+        }
+
+        // Fungsi Menampilkan Data Objek IoT (Modal)
+        function showIoTData(objek) {
+            let title = "";
+            let content = "";
+
+            if (objek === 'ac') {
+                title = "❄️ Sistem Kendali AC Pusat (IoT)";
+                // Simulasi data sensor IoT asli
+                content = `
+                    <p><strong>Status:</strong> <span style="color: green; font-weight: bold;">Aktif</span></p>
+                    <p><strong>Suhu Ruangan saat ini:</strong> 22°C</p>
+                    <p><strong>Kelembapan:</strong> 55%</p>
+                    <p><em>Sistem berbasis sensor DHT21 yang terhubung ke NodeMCU ESP8266.</em></p>
+                `;
+                aiSpeak("Menampilkan data kondisi AC ruangan Lab RPL. Suhu saat ini dua puluh dua derajat celcius.");
+            } else if (objek === 'komputer') {
+                title = "💻 Komputer Praktikum Client-Server";
+                content = `
+                    <p><strong>Status PC:</strong> <span style="color: green; font-weight: bold;">ONLINE</span></p>
+                    <p><strong>Spesifikasi:</strong> Core i7, RAM 16GB, SSD 512GB</p>
+                    <p><strong>Penggunaan CPU:</strong> 34%</p>
+                    <p><em>Sistem monitoring menggunakan IoT Web Ping Tester.</em></p>
+                `;
+                aiSpeak("Menampilkan spesifikasi dan status komputer server Lab RPL.");
+            }
+
+            document.getElementById('modal-title').innerHTML = title;
+            document.getElementById('modal-body').innerHTML = content;
+            document.getElementById('iot-modal').style.display = "block";
+        }
+
+        // Fungsi Menutup Modal
+        function closeModal() {
+            document.getElementById('iot-modal').style.display = "none";
+        }
+
+        // Jalankan suara sambutan pertama kali saat web dibuka
+        window.onload = function() {
+            setTimeout(() => {
+                aiSpeak("Selamat datang di aplikasi Virtual Tour SMK.");
+            }, 1000);
+        };
+    </script>
+</body>
+</html>

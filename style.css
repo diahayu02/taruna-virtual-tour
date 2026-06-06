@@ -1,0 +1,150 @@
+/* Pengaturan Umum & Font */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #FFF0F5; /* Lavender Blush (Pink Pastel sangat lembut) */
+    color: #4A374A;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/* Header atas */
+#header {
+    width: 100%;
+    background-color: #FFC0CB; /* Pink Pastel Cerah */
+    text-align: center;
+    padding: 10px 0;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+#header h1 {
+    margin: 0;
+    font-size: 24px;
+    color: #FFF;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+#header p {
+    margin: 5px 0 0 0;
+    font-size: 14px;
+    color: #F8F0E3;
+}
+
+/* Area Utama Tampilan 360 */
+#panorama-container {
+    flex: 3;
+    min-width: 60%;
+    height: 75vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+#panorama {
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    border: 5px solid #FFD1DC; /* Pastel Pink Border */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Sidebar Menu */
+#sidebar {
+    flex: 1;
+    min-width: 250px;
+    background-color: #FFE4E1; /* Misty Rose */
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border-left: 3px solid #FFD1DC;
+    height: 75vh;
+}
+
+#sidebar h3 {
+    margin-top: 0;
+    color: #DB7093; /* Pale Violet Red */
+    border-bottom: 2px dashed #FFC0CB;
+    padding-bottom: 10px;
+}
+
+/* Tombol Navigasi Pink Pastel */
+.btn-nav {
+    background-color: #FFB6C1; /* Light Pink */
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.btn-nav:hover {
+    background-color: #FF69B4; /* Hot Pink saat di-hover */
+    transform: translateY(-2px);
+}
+
+/* Kotak Fitur AI */
+.ai-box {
+    margin-top: auto;
+    background-color: #FFF;
+    border: 2px solid #FFC0CB;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+}
+
+.ai-box h4 {
+    margin: 0 0 5px 0;
+    color: #FF69B4;
+}
+
+#ai-status {
+    font-size: 13px;
+    font-style: italic;
+    color: #666;
+}
+
+/* Gaya Pop-up Modal IoT */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 999; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0,0,0,0.4); 
+}
+
+.modal-content {
+    background-color: #FFF0F5;
+    margin: 15% auto; 
+    padding: 25px;
+    border: 3px solid #FFB6C1;
+    width: 40%;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    animation: fadeIn 0.4s;
+}
+
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: #FF69B4;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
